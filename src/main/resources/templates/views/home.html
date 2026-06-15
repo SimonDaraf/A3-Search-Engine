@@ -1,0 +1,51 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container mx-auto mt-4">
+    <form action="/" method="post" class="d-flex flex-row justify-content-between align-items-center gap-3">
+        <input name="query" id="query" type="text" placeholder="search" class="form-control" th:value="${query != null ? query : ''}"/>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <hr>
+
+    <div th:if="${data != null}">
+        <div class="row align-items-start p-2">
+            <div class="col">
+                Result
+            </div>
+            <div class="col row align-items-start">
+                <div class="col">
+                    Score
+                </div>
+                <div class="col">
+                    Word Frequency
+                </div>
+                <div class="col">
+                    Document Location
+                </div>
+            </div>
+        </div>
+        <ul class="list-group">
+            <li th:each="res : ${data}" class="list-group-item">
+                <div class="row align-items-start">
+                    <div class="col">
+                        <a      th:href="'https://en.wikipedia.org/' + ${res.url()}"
+                                th:text="${res.url()}"></a>
+                    </div>
+                    <div class="col row align-items-start">
+                        <div class="col" th:text="${res.score()}"></div>
+                        <div class="col" th:text="${res.getWordFrequencyScore()}"></div>
+                        <div class="col" th:text="${res.getDocumentLocationScore() * 0.8}"></div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div th:unless="${data != null}" class="container">
+        <div th:if="${error != null}">
+            <div th:text="${error}"></div>
+        </div>
+        <div th:unless="${error != null}">
+            No results to display.
+        </div>
+    </div>
+</div>
